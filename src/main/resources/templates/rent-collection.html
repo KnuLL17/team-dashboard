@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rent Collection</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h2 class="mb-4">Rent Collection</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Submit Payment</h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/rent/submit}" th:object="${payment}" method="post">
+                            <div class="mb-3">
+                                <label for="propertyId" class="form-label">Property</label>
+                                <select class="form-select" id="propertyId" th:field="*{propertyId}">
+                                    <option value="">Select Property</option>
+                                    <option th:each="property : ${properties}" 
+                                            th:value="${property.id}" 
+                                            th:text="${property.name}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tenantId" class="form-label">Tenant</label>
+                                <select class="form-select" id="tenantId" th:field="*{tenantId}">
+                                    <option value="">Select Tenant</option>
+                                    <option th:each="tenant : ${tenants}" 
+                                            th:value="${tenant.id}" 
+                                            th:text="${tenant.name}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="amount" class="form-label">Amount</label>
+                                <input type="number" class="form-control" id="amount" th:field="*{amount}" step="0.01" min="0">
+                            </div>
+                            <div class="mb-3">
+                                <label for="paymentType" class="form-label">Payment Type</label>
+                                <select class="form-select" id="paymentType" th:field="*{paymentType}">
+                                    <option value="">Select Payment Type</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Credit Card">Credit Card</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Check">Check</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="transactionId" class="form-label">Transaction ID</label>
+                                <input type="text" class="form-control" id="transactionId" th:field="*{transactionId}">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Payment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Recent Payments</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <a th:href="@{/rent/history}" class="list-group-item list-group-item-action">
+                                View all payment history
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

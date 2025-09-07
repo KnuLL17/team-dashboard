@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: html">
+<head>
+    <title>Tenant Queries</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Tenant Queries</h2>
+            <a th:href="@{/queries/add}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i> Add Query
+            </a>
+        </div>
+        
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Filters</h5>
+                <form>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="statusFilter" class="form-label">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="search" class="form-label">Search</label>
+                            <input type="text" class="form-control" id="search" placeholder="Search queries...">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Queries Table -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Tenant</th>
+                                <th>Property</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="query : ${queries}">
+                                <td th:text="${query.title}">Query Title</td>
+                                <td th:text="${query.tenant.name}">Tenant Name</td>
+                                <td th:text="${query.tenant.property.name}">Property Name</td>
+                                <td th:text="${#temporals.format(query.createdDate, 'MMM dd, yyyy')}">Date</td>
+                                <td>
+                                    <span th:class="${query.status == 'Pending' ? 'badge status-pending' : 
+                                                    query.status == 'In Progress' ? 'badge status-in-progress' : 
+                                                    'badge status-resolved'}">
+                                        <span th:text="${query.status}">Status</span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                            Update Status
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/queries/update-status/{id}(id=${query.id}, status='Pending')}">
+                                                    Mark as Pending
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/queries/update-status/{id}(id=${query.id}, status='In Progress')}">
+                                                    Mark as In Progress
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/queries/update-status/{id}(id=${query.id}, status='Resolved')}">
+                                                    Mark as Resolved
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Dashboard Specific Styles */
+.dashboard-stats {
+    margin-bottom: 2rem;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.activity-list .list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 1rem 0;
+}
+
+.activity-list .list-group-item:first-child {
+    border-top: none;
+}
+
+.activity-list .list-group-item:last-child {
+    border-bottom: none;
+}
+
+.activity-time {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.chart-card {
+    height: 100%;
+}
+
+.chart-card .card-body {
+    padding: 1.5rem;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: html">
+<head>
+    <title>Edit Property</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h2 class="mb-4">Edit Property</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <form th:action="@{/properties/edit/{id}(id=${property.id})}" th:object="${property}" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Property Name</label>
+                        <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" th:field="*{address}" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Type</label>
+                        <select class="form-select" id="type" th:field="*{type}" required>
+                            <option value="">Select Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="House">House</option>
+                            <option value="Commercial">Commercial</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="numberOfUnits" class="form-label">Number of Units</label>
+                        <input type="number" class="form-control" id="numberOfUnits" th:field="*{numberOfUnits}" min="1">
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-select" id="status" th:field="*{status}" required>
+                            <option value="">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Property</button>
+                    <a th:href="@{/properties}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

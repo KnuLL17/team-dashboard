@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: html">
+<head>
+    <title>Tasks</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Tasks</h2>
+            <a th:href="@{/tasks/add}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i> Add Task
+            </a>
+        </div>
+        
+        <!-- Filters -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Filters</h5>
+                <form>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="statusFilter" class="form-label">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="priorityFilter" class="form-label">Priority</label>
+                            <select class="form-select" id="priorityFilter">
+                                <option value="">All Priorities</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="assignedToFilter" class="form-label">Assigned To</label>
+                            <select class="form-select" id="assignedToFilter">
+                                <option value="">All Employees</option>
+                                <option th:each="employee : ${employees}" 
+                                        th:value="${employee.id}" 
+                                        th:text="${employee.name}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Tasks Table -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Due Date</th>
+                                <th>Assigned To</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="task : ${tasks}">
+                                <td th:text="${task.title}">Task Title</td>
+                                <td th:text="${task.description}">Task Description</td>
+                                <td th:text="${#temporals.format(task.dueDate, 'MMM dd, yyyy')}">Due Date</td>
+                                <td th:text="${task.assignedTo.name}">Assigned To</td>
+                                <td>
+                                    <span th:class="${task.priority == 'High' ? 'badge bg-danger' : 
+                                                    task.priority == 'Medium' ? 'badge bg-warning' : 
+                                                    'badge bg-info'}">
+                                        <span th:text="${task.priority}">Priority</span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span th:class="${task.status == 'Completed' ? 'badge bg-success' : 
+                                                    task.status == 'In Progress' ? 'badge bg-primary' : 
+                                                    'badge bg-secondary'}">
+                                        <span th:text="${task.status}">Status</span>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                            Update Status
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/tasks/update-status/{id}(id=${task.id}, status='Not Started')}">
+                                                    Mark as Not Started
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/tasks/update-status/{id}(id=${task.id}, status='In Progress')}">
+                                                    Mark as In Progress
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" th:href="@{/tasks/update-status/{id}(id=${task.id}, status='Completed')}">
+                                                    Mark as Completed
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

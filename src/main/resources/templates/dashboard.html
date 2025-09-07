@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h2 class="mb-4">Dashboard</h2>
+        
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-2">
+                <div class="card stat-card bg-primary text-white text-center p-3">
+                    <h5>Total Properties</h5>
+                    <h3 th:text="${totalProperties}">0</h3>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card stat-card bg-success text-white text-center p-3">
+                    <h5>Active Properties</h5>
+                    <h3 th:text="${activeProperties}">0</h3>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card stat-card bg-warning text-white text-center p-3">
+                    <h5>Pending Payments</h5>
+                    <h3 th:text="${pendingPayments}">0</h3>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card stat-card bg-info text-white text-center p-3">
+                    <h5>Pending Queries</h5>
+                    <h3 th:text="${pendingQueries}">0</h3>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card stat-card bg-secondary text-white text-center p-3">
+                    <h5>Pending Tasks</h5>
+                    <h3 th:text="${pendingTasks}">0</h3>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>Payment Status</h5>
+                    <canvas id="paymentChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>Query Status</h5>
+                    <canvas id="queryChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activities -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>Recent Payments</h5>
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Property A - Tenant X</h6>
+                                <small>3 days ago</small>
+                            </div>
+                            <p class="mb-1">$1200.00 - Credit Card</p>
+                            <small class="text-success">Completed</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Property B - Tenant Y</h6>
+                                <small>1 day ago</small>
+                            </div>
+                            <p class="mb-1">$950.00 - Bank Transfer</p>
+                            <small class="text-warning">Pending</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5>Recent Queries</h5>
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Plumbing Issue</h6>
+                                <small>2 days ago</small>
+                            </div>
+                            <p class="mb-1">Tenant Z - Property C</p>
+                            <small class="text-info">In Progress</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Heating Problem</h6>
+                                <small>5 days ago</small>
+                            </div>
+                            <p class="mb-1">Tenant W - Property D</p>
+                            <small class="text-success">Resolved</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            // Payment Status Chart
+            var paymentCtx = document.getElementById('paymentChart').getContext('2d');
+            var paymentChart = new Chart(paymentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'Pending', 'Failed'],
+                    datasets: [{
+                        data: [65, 15, 5],
+                        backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+                    }]
+                }
+            });
+            
+            // Query Status Chart
+            var queryCtx = document.getElementById('queryChart').getContext('2d');
+            var queryChart = new Chart(queryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Resolved', 'In Progress', 'Pending'],
+                    datasets: [{
+                        data: [40, 25, 15],
+                        backgroundColor: ['#28a745', '#17a2b8', '#6c757d']
+                    }]
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

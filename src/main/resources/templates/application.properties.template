@@ -1,0 +1,28 @@
+# ============================================================
+# Team Dashboard Application Configuration
+# ============================================================
+# Copy this file to application.properties and update the values
+# ============================================================
+
+# Database Configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/team_dashboard_db
+spring.datasource.username=your_postgres_username_here
+spring.datasource.password=your_postgres_password_here
+
+# JPA/Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# Server Configuration
+server.port=8080
+server.servlet.context-path=/
+
+# Thymeleaf Configuration
+spring.thymeleaf.prefix=classpath:/templates/
+spring.thymeleaf.suffix=.html
+spring.thymeleaf.cache=false
+spring.thymeleaf.mode=HTML
+spring.thymeleaf.encoding=UTF-8
+
